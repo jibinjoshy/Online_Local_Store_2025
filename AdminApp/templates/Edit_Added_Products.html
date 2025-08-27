@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+{% extends 'Admin_Dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Products</title>
+</head>
+<body>
+    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="form-validation">
+                                    <form class="form-valide" action="{% url 'update_added_products' productid=product.id %}" method="post" enctype="multipart/form-data">
+                                        {% csrf_token %}
+                                        <div class="form-group row">
+                                            <label class="col-lg-4 col-form-label" for="val-skill">Category Name<span class="text-danger"></span>
+                                            </label>
+                                            <div class="col-lg-6">
+                                                <select class="form-control" id="val-skill" name="category_name">
+                                                    <option>{{product.CategoryName}}</option>
+                                                    {% for i in category %}
+                                                    <option>{{i.Category_Name}}</option>
+                                                    {% endfor %}
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label class="col-lg-4 col-form-label" for="val-username">Product Name<span class="text-danger"></span>
+                                            </label>
+                                            <div class="col-lg-6">
+                                                <input type="text" class="form-control" id="val-username" name="productname" placeholder="Product Name" value="{{product.Product_Name}}">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label class="col-lg-4 col-form-label" for="val-suggestions">Product Description <span class="text-danger"></span>
+                                            </label>
+                                            <div class="col-lg-6">
+                                                <textarea class="form-control" id="val-suggestions" name="product_description" rows="5" placeholder="Product Description">{{product.Product_Description}}</textarea>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label class="col-lg-4 col-form-label" for="val-currency">Price ₹<span class="text-danger"></span>
+                                            </label>
+                                            <div class="col-lg-6">
+                                                <input type="text" class="form-control" id="val-currency" name="price" placeholder="Price" value="{{product.Product_Price}}">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <label class="col-lg-4 col-form-label" for="val-range">Product Image<span class="text-danger"></span>
+                                            </label>
+                                            <div class="col-lg-6">
+                                                <input type="file" class="form-control" id="val-range" name="productimage">
+                                                <img src="{{product.Product_Image.url}}" width="150px" height="100px">
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col-lg-8 ml-auto">
+                                                <button type="submit" class="btn btn-primary">Update</button>
+                                                <button type="submit" class="btn btn-secondary">Cancel</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+</body>
+</html>
+{% endblock %}

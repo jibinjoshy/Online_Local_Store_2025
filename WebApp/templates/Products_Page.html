@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta content="Responsive Bootstrap4 Shop Template, Created by Imran Hossain from https://imransdesign.com/"
+          name="description">
+
+    <!-- title -->
+    <title>LocalBite</title>
+
+    <!-- favicon -->
+    <link href="{% static 'web/assets/img/LocalBite2.PNG' %}" rel="shortcut icon" type="image/png">
+    <!-- google font -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,700&display=swap" rel="stylesheet">
+    <!-- fontawesome -->
+    <link href="{% static 'web/assets/css/all.min.css' %}" rel="stylesheet">
+    <!-- bootstrap -->
+    <link href="{% static 'web/assets/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- owl carousel -->
+    <link href="{% static 'web/assets/css/owl.carousel.css' %}" rel="stylesheet">
+    <!-- magnific popup -->
+    <link href="{% static 'web/assets/css/magnific-popup.css' %}" rel="stylesheet">
+    <!-- animate css -->
+    <link href="{% static 'web/assets/css/animate.css' %}" rel="stylesheet">
+    <!-- mean menu css -->
+    <link href="{% static 'web/assets/css/meanmenu.min.css' %}" rel="stylesheet">
+    <!-- main style -->
+    <link href="{% static 'web/assets/css/main.css' %}" rel="stylesheet">
+    <!-- responsive -->
+    <link href="{% static 'web/assets/css/responsive.css' %}" rel="stylesheet">
+
+</head>
+<body>
+
+<!--PreLoader-->
+<div class="loader">
+    <div class="loader-inner">
+        <div class="circle"></div>
+    </div>
+</div>
+<!--PreLoader Ends-->
+
+<!-- header -->
+<div class="top-header-area" id="sticker">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-sm-12 text-center">
+                <div class="main-menu-wrap">
+                    <!-- logo -->
+                    <div class="site-logo">
+                        <a href="index.html">
+                            <img alt="" src="assets/img/logo.png">
+                        </a>
+                    </div>
+                    <!-- logo -->
+
+                    <!-- menu start -->
+                    <nav class="main-menu">
+                        <ul>
+                            <li><a href="{% url 'Home' %}">Home</a>
+                                <!--									<ul class="sub-menu">-->
+                                <!--										<li><a href="index.html">Static Home</a></li>-->
+                                <!--										<li><a href="index_2.html">Slider Home</a></li>-->
+                                <!--									</ul>-->
+                            </li>
+                            <li><a href="{% url 'About' %}">About Us</a></li>
+                            <li><a href="#">Categories</a>
+                                <ul class="sub-menu">
+                                    {% for c in categories %}
+                                    <li><a href="{% url 'Filtered_Products' cat_name=c.Category_Name %}">{{c.Category_Name}}</a>
+                                    </li>
+                                    {% endfor %}
+
+                                </ul>
+                            </li>
+                            <li><a href="news.html">Offers</a>
+                                <ul class="sub-menu">
+                                    <li><a href="news.html">Current Offers</a></li>
+                                    <li><a href="single-news.html">Upcoming Offers</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="{% url 'Contact' %}">Contact</a></li>
+                            <li class="current-list-item"><a href="{% url 'Products' %}">Products</a>
+<!--                                <ul class="sub-menu">-->
+<!--                                    <li><a href="{% url 'Products' %}">View Products</a></li>-->
+<!--                                    <li><a href="checkout.html">Check Out</a></li>-->
+<!--                                    <li><a href="single-product.html">Single Product</a></li>-->
+<!--                                    <li><a href="cart.html">Cart</a></li>-->
+<!--                                </ul>-->
+                            </li>
+                            {% if request.session.Username %}
+                            <li><a href="{% url 'User_Logout' %}">{{request.session.Username}}/Logout</a></li>
+                            {% else %}
+                            <li><a href="{% url 'User_Registration' %}">Click here to Login</a>
+                                {% endif %}
+                                <ul class="sub-menu">
+                                    <li><a href="{% url 'Products' %}">Profile</a></li>
+                                    <li><a href="{% url 'User_Registration' %}">SignUp/SignIn account here</a></li>
+                                    <li><a href="single-product.html">Purchase History</a></li>
+                                    <li><a href="{% url 'User_Logout' %}">Log Out</a></li>
+                                </ul>
+                            </li>
+                            {% if request.session.Username %}
+                            <li>
+                                <div class="header-icons">
+                                    <a class="shopping-cart" href="{% url 'cart_page' %}"><i
+                                            class="fas fa-shopping-cart"></i> [{{cart_total}}]</a>
+                                    <a class="mobile-hide search-bar-icon" href="#"><i class="fas fa-search"></i></a>
+                                </div>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+
+                    <a class="mobile-show search-bar-icon" href="#"><i class="fas fa-search"></i></a>
+                    <div class="mobile-menu"></div>
+                    <!-- menu end -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end header -->
+
+<!-- search area -->
+<div class="search-area">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <span class="close-btn"><i class="fas fa-window-close"></i></span>
+                <div class="search-bar">
+                    <div class="search-bar-tablecell">
+                        <h3>Search For:</h3>
+                        <input placeholder="Keywords" type="text">
+                        <button type="submit">Search <i class="fas fa-search"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end search arewa -->
+
+<!-- breadcrumb-section -->
+<div class="breadcrumb-section breadcrumb-bg">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2 text-center">
+                <div class="breadcrumb-text">
+                    <p>Fresh and Organic</p>
+                    <h1>Products</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end breadcrumb section -->
+
+<!-- products -->
+<div class="product-section mt-150 mb-150">
+    <div class="container">
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="product-filters">
+                    <ul>
+                        <li class="active" data-filter="*">All</li>
+                        {% for c in categories %}
+                        <li><a href="{% url 'Filtered_Products' cat_name=c.Category_Name %}" style="color:black;">{{c.Category_Name}}</a></li>
+                        {% endfor %}
+<!--                        <li data-filter=""></li>-->
+<!--                        <li data-filter=".lemon">Sweets</li>-->
+<!--                        <li data-filter=".lemon">Drinks & Beverages</li>-->
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="row product-lists">
+            {% for i in products %}
+            <div class="col-lg-4 col-md-6 text-center strawberry">
+                <div class="single-product-item">
+                    <div class="product-image">
+                        <a href="{% url 'View_Product' productid=i.id %}"><img alt=""
+                                                                               height="152px" src="{{i.Product_Image.url}}"></a>
+                    </div>
+                    <h3>{{i.Product_Name}}</h3>
+                    <p class="product-price"><span>Per Kg </span>₹ {{i.Product_Price}} </p>
+                    <a class="cart-btn" href="{% url 'View_Product' productid=i.id %}"><i class="bi bi-binoculars"></i>View Product</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12 text-center">
+            <div class="pagination-wrap">
+                <ul>
+                    <li><a href="#">Prev</a></li>
+                    <li><a href="#">1</a></li>
+                    <li><a class="active" href="#">2</a></li>
+                    <li><a href="#">3</a></li>
+                    <li><a href="#">Next</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+<!-- end products -->
+
+<!-- logo carousel -->
+<div class="logo-carousel-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="logo-carousel-inner">
+                    <div class="single-logo-item">
+                        <img alt="" src="assets/img/company-logos/1.png">
+                    </div>
+                    <div class="single-logo-item">
+                        <img alt="" src="assets/img/company-logos/2.png">
+                    </div>
+                    <div class="single-logo-item">
+                        <img alt="" src="assets/img/company-logos/3.png">
+                    </div>
+                    <div class="single-logo-item">
+                        <img alt="" src="assets/img/company-logos/4.png">
+                    </div>
+                    <div class="single-logo-item">
+                        <img alt="" src="assets/img/company-logos/5.png">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end logo carousel -->
+
+	<!-- footer -->
+	<div class="footer-area">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-3 col-md-6">
+					<div class="footer-box about-widget">
+						<h2 class="widget-title">About us</h2>
+						<p>At Local Bite, we bring you the best of nature and flavor — fresh fruits, crisp veggies, tempting sweets, and refreshing drinks. Quality, freshness, and taste in every bite — delivered right to your door.</p>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6">
+					<div class="footer-box get-in-touch">
+						<h2 class="widget-title">Get in Touch</h2>
+						<ul>
+							<li>12 British Street ,Chennai</li>
+							<li>support@localbite.com</li>
+							<li>+1800 180 180</li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6">
+					<div class="footer-box pages">
+						<h2 class="widget-title">Pages</h2>
+						<ul>
+							<li><a href="{% url 'Home' %}">Home</a></li>
+							<li><a href="{% url 'About' %}">About Us</a></li>
+							<li><a href="#">Categories</a></li>
+                                <ul class="sub-menu">
+										{% for c in categories %}
+										<li><a href="{% url 'Filtered_Products' cat_name=c.Category_Name %}">{{c.Category_Name}}</a></li>
+										{% endfor %}
+
+									</ul>
+							<li><a href="news.html">Offers</a></li>
+							<li><a href="{% url 'Contact' %}">Contact</a></li>
+							<li><a href="{% url 'Products' %}">Products</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6">
+					<div class="footer-box subscribe">
+						<h2 class="widget-title">Subscribe</h2>
+						<p>Subscribe to our mailing list to get the latest updates.</p>
+						<form action="index.html">
+							<input type="email" placeholder="Email">
+							<button type="submit"><i class="fas fa-paper-plane"></i></button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- end footer -->
+
+	<!-- copyright -->
+	<div class="copyright">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-6 col-md-12">
+					<p>Copyrights &copy; 2025 - <a href=""></a><br>
+						<a href="">LocalBite</a>
+					</p>
+				</div>
+				<div class="col-lg-6 text-right col-md-12">
+					<div class="social-icons">
+						<ul>
+							<li><a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+							<li><a href="#" target="_blank"><i class="fab fa-twitter"></i></a></li>
+							<li><a href="#" target="_blank"><i class="fab fa-instagram"></i></a></li>
+							<li><a href="#" target="_blank"><i class="fab fa-linkedin"></i></a></li>
+							<li><a href="#" target="_blank"><i class="fab fa-dribbble"></i></a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- end copyright -->
+<!-- jquery -->
+<script src="{% static 'web/assets/js/jquery-1.11.3.min.js' %}"></script>
+<!-- bootstrap -->
+<script src="{% static 'web/assets/bootstrap/js/bootstrap.min.js' %}"></script>
+<!-- count down -->
+<script src="{% static 'web/assets/js/jquery.countdown.js' %}"></script>
+<!-- isotope -->
+<script src="{% static 'web/assets/js/jquery.isotope-3.0.6.min.js' %}"></script>
+<!-- waypoints -->
+<script src="{% static 'web/assets/js/waypoints.js' %}"></script>
+<!-- owl carousel -->
+<script src="{% static 'web/assets/js/owl.carousel.min.js' %}"></script>
+<!-- magnific popup -->
+<script src="{% static 'web/assets/js/jquery.magnific-popup.min.js' %}"></script>
+<!-- mean menu -->
+<script src="{% static 'web/assets/js/jquery.meanmenu.min.js' %}"></script>
+<!-- sticker js -->
+<script src="{% static 'web/assets/js/sticker.js' %}"></script>
+<!-- main js -->
+<script src="{% static 'web/assets/js/main.js' %}"></script>
+
+</body>
+</html>
